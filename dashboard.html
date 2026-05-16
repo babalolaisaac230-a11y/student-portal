@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Funato Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="dashboard.css">
+
+    <!-- ICONS -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="logo">
+            <img src="image/funato.jpg" alt="logo">
+        </div>
+
+        <ul>
+
+            <li class="active" onclick="showDashboard()">
+                <i class="fa-solid fa-table-columns"></i>
+                Dashboard
+            </li>
+
+            <li onclick="showCourses()">
+                <i class="fa-solid fa-book"></i>
+                Courses
+            </li>
+
+            <li onclick="showPayments()">
+                <i class="fa-solid fa-chart-line"></i>
+                Payments
+            </li>
+
+            <li onclick="showProfile()">
+                <i class="fa-regular fa-user"></i>
+                My Profile
+            </li>
+
+            <li onclick="showDocuments()">
+                <i class="fa-regular fa-folder"></i>
+                My Documents
+            </li>
+
+            <li onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Log Out
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <!-- ================= DASHBOARD VIEW ================= -->
+        <div id="dashboardView">
+
+            <div id="welcomeBox">
+                <h1>Welcome Ademola 👋</h1>
+                <p class="subtitle">
+                    Manage your academic activities here.
+                </p>
+            </div>
+
+            <!-- ACADEMIC OVERVIEW -->
+            <div class="card">
+
+                <h2>Academic Overview</h2>
+
+                <div class="overview-grid">
+
+                    <div class="overview-item">
+                        <p>Current Level</p>
+                        <h2>100 Level</h2>
+                    </div>
+
+                    <div class="overview-item">
+                        <p>Academic Session</p>
+                        <h2>2025/2026</h2>
+                    </div>
+
+                    <div class="overview-item">
+                        <p>Semester</p>
+                        <h2>1st Semester</h2>
+                    </div>
+
+                    <div class="overview-item">
+                        <p>Fees Status</p>
+                        <h2 style="color:green;">Paid</h2>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- NOTICES -->
+            <div class="card">
+
+                <h2>Notices & Announcements</h2>
+
+                <p>📌 School Fee Payment must be completed before clearance.</p>
+                <p>📌 Orientation starts March 2026.</p>
+                <p>📌 Matriculation coming soon.</p>
+
+            </div>
+
+            <!-- ADMISSION DETAILS -->
+            <div class="card">
+
+                <h2>Admission Details</h2>
+
+                <p><b>Matric Number:</b> 00492</p>
+                <p><b>Program:</b> B.Tech Architecture</p>
+                <p><b>Department:</b> Architecture</p>
+                <p><b>Level:</b> 100 Level</p>
+
+            </div>
+
+            <!-- QUICK ACTIONS -->
+            <div class="card">
+
+                <h2>Quick Actions</h2>
+
+                <div class="quick-btn" onclick="showPayments()">
+                    <i class="fa-solid fa-credit-card"></i>
+                    Payments
+                </div>
+
+                <div class="quick-btn" onclick="showProfile()">
+                    <i class="fa-regular fa-user"></i>
+                    My Profile
+                </div>
+
+                <div class="quick-btn" onclick="showDocuments()">
+                    <i class="fa-regular fa-folder"></i>
+                    My Documents
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= COURSES VIEW ================= -->
+        <div id="coursesView" style="display:none;">
+
+            <h1>Courses</h1>
+
+            <p class="subtitle">
+                Manage your course activities here.
+            </p>
+
+            <div class="card-btn">
+                <i class="fa-solid fa-plus"></i>
+                Course Registration
+            </div>
+
+            <div class="card-btn">
+                <i class="fa-solid fa-list"></i>
+                Registered Courses
+            </div>
+
+        </div>
+
+        <!-- ================= PAYMENTS VIEW ================= -->
+        <div id="paymentsView" style="display:none;">
+
+            <h1>Payments</h1>
+
+            <p class="subtitle">
+                Manage your payments here.
+            </p>
+
+            <div class="card">
+                <h2>School Fees</h2>
+                <p>Status: Paid</p>
+            </div>
+
+        </div>
+
+        <!-- ================= PROFILE VIEW ================= -->
+        <div id="profileView" style="display:none;">
+
+            <h1>My Profile</h1>
+
+            <p class="subtitle">
+                View your student profile.
+            </p>
+
+            <div class="card">
+                <p><b>Name:</b> Ademola</p>
+                <p><b>Department:</b> Architecture</p>
+                <p><b>Level:</b> 100 Level</p>
+            </div>
+
+        </div>
+
+        <!-- ================= DOCUMENTS VIEW ================= -->
+        <div id="documentsView" style="display:none;">
+
+            <h1>My Documents</h1>
+
+            <p class="subtitle">
+                Access your uploaded documents.
+            </p>
+
+            <div class="card">
+                <p>No documents uploaded yet.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+
+function hideAllViews() {
+    document.getElementById("dashboardView").style.display = "none";
+    document.getElementById("coursesView").style.display = "none";
+    document.getElementById("paymentsView").style.display = "none";
+    document.getElementById("profileView").style.display = "none";
+    document.getElementById("documentsView").style.display = "none";
+}
+
+function showDashboard() {
+    hideAllViews();
+    document.getElementById("dashboardView").style.display = "block";
+}
+
+function showCourses() {
+    hideAllViews();
+    document.getElementById("coursesView").style.display = "block";
+}
+
+function showPayments() {
+    hideAllViews();
+    document.getElementById("paymentsView").style.display = "block";
+}
+
+function showProfile() {
+    hideAllViews();
+    document.getElementById("profileView").style.display = "block";
+}
+
+function showDocuments() {
+    hideAllViews();
+    document.getElementById("documentsView").style.display = "block";
+}
+
+function logout() {
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

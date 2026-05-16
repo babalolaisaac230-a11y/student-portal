@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUNATO Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ICONS -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+
+        <div class="overlay">
+
+            <img src="image/funato.jpg" class="logo">
+
+            <h1>
+                Federal University of Agriculture and Technology, Okeho
+            </h1>
+
+            <p>
+                Welcome to FUNATO Student Admission Portal.
+                Sign in to continue your journey to academic excellence.
+            </p>
+
+            <div class="contact-box">
+
+                <h2>For More Information Contact Us:</h2>
+
+                <p>
+                    <i class="fa-regular fa-envelope"></i>
+                    babalolaisaac230@gmail.com
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone"></i>
+                    09064988034
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+
+        <div class="login-box">
+
+            <h1>
+                <i class="fa-solid fa-graduation-cap"></i>
+                Sign In
+            </h1>
+
+            <p class="subtitle">
+                Enter your credentials to access your admission dashboard.
+            </p>
+
+            <form onsubmit="return login()">
+
+                <label>JAMB Reg. Number</label>
+
+                <input type="text"
+                placeholder="Enter JAMB registration number">
+
+                <label>Password</label>
+
+                <input type="password"
+                placeholder="Enter your password">
+
+                <button type="submit">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    Sign In
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function login() {
+
+    let jamb = document.querySelector('input[type="text"]').value;
+    let password = document.querySelector('input[type="password"]').value;
+
+    if(jamb === "202550001206FF" && password === "Isaac728242") {
+
+        window.location.href = "dashboard.html";
+
+    } else {
+
+        alert("Incorrect JAMB Number or Password");
+
+    }
+
+    return false;
+}
+
+</script>
+
+</body>
+</html>
